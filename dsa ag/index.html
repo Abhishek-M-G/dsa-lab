@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Tree Workflow System - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">DS</div>
+                    <div>
+                        <div class="sidebar-title">Data Structures</div>
+                        <div class="sidebar-subtitle">Lab Platform</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">
+                            <span class="nav-icon">🏠</span>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tree-builder.html" class="nav-link">
+                            <span class="nav-icon">🌳</span>
+                            <span>Tree Builder</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="traversals.html" class="nav-link">
+                            <span class="nav-icon">🔄</span>
+                            <span>Traversals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="workflow.html" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Workflow</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="concepts.html" class="nav-link">
+                            <span class="nav-icon">📘</span>
+                            <span>Concepts</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Data Structures Learning Platform</h1>
+                <p class="page-subtitle">Interactive visualization and analysis of fundamental computer science data
+                    structures</p>
+            </div>
+
+            <div class="page-content">
+                <!-- Welcome Section -->
+                <section class="card">
+                    <h2>Welcome</h2>
+                    <p>This platform provides comprehensive tools for understanding and visualizing core data structures
+                        and algorithms. Each module includes interactive visualizations to help solidify your
+                        understanding of how different data structures work.</p>
+
+                    <div
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: var(--spacing-xl); border-radius: var(--radius-lg); color: white; margin: var(--spacing-lg) 0;">
+                        <h3 style="margin-bottom: var(--spacing-md); color: white;">Problem Statement</h3>
+                        <p style="margin-bottom: var(--spacing-md);">Many real-world workflows fail due to
+                            <strong>incorrect execution order</strong> and <strong>lack of recovery mechanisms</strong>.
+                        </p>
+                        <p style="margin-bottom: 0;">This system demonstrates how <strong>Binary Trees</strong>,
+                            <strong>Queues</strong>, and <strong>Stacks</strong> work together to solve workflow
+                            dependency problems.</p>
+                    </div>
+                </section>
+
+                <!-- System Flow Diagram -->
+                <section class="card">
+                    <h2>System Architecture</h2>
+                    <p>Our workflow system uses three fundamental data structures working in coordination:</p>
+
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-around; padding: var(--spacing-2xl); background: var(--color-bg-tertiary); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0; flex-wrap: wrap; gap: var(--spacing-lg);">
+                        <div style="text-align: center;">
+                            <div
+                                style="width: 120px; height: 120px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); color: white; font-size: 3rem; box-shadow: var(--shadow-lg);">
+                                🌳</div>
+                            <h3 style="margin-bottom: var(--spacing-sm);">Binary Tree</h3>
+                            <p
+                                style="font-size: 0.875rem; color: var(--color-text-secondary); max-width: 200px; margin: 0 auto;">
+                                Enforces dependency relationships</p>
+                        </div>
+
+                        <div style="font-size: 2rem; color: var(--color-text-secondary);">→</div>
+
+                        <div style="text-align: center;">
+                            <div
+                                style="width: 120px; height: 120px; background: linear-gradient(135deg, #0d9488, #14b8a6); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); color: white; font-size: 3rem; box-shadow: var(--shadow-lg);">
+                                📋</div>
+                            <h3 style="margin-bottom: var(--spacing-sm);">Queue</h3>
+                            <p
+                                style="font-size: 0.875rem; color: var(--color-text-secondary); max-width: 200px; margin: 0 auto;">
+                                Schedules tasks in FIFO order</p>
+                        </div>
+
+                        <div style="font-size: 2rem; color: var(--color-text-secondary);">→</div>
+
+                        <div style="text-align: center;">
+                            <div
+                                style="width: 120px; height: 120px; background: linear-gradient(135deg, #7c3aed, #a78bfa); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); color: white; font-size: 3rem; box-shadow: var(--shadow-lg);">
+                                📚</div>
+                            <h3 style="margin-bottom: var(--spacing-sm);">Stack</h3>
+                            <p
+                                style="font-size: 0.875rem; color: var(--color-text-secondary); max-width: 200px; margin: 0 auto;">
+                                Enables LIFO rollback</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Available Modules -->
+                <section>
+                    <h2 style="margin-bottom: var(--spacing-lg);">Available Modules</h2>
+
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <div
+                                style="width: 60px; height: 60px; background: linear-gradient(135deg, #10b981, #059669); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); font-size: 2rem;">
+                                🌳</div>
+                            <h3>Tree Builder & Analyzer</h3>
+                            <p>Create and analyze binary tree structures with visual representations. View detailed node
+                                properties and observe behavior in real-time.</p>
+                            <a href="tree-builder.html" class="btn btn-primary"
+                                style="margin-top: var(--spacing-md);">Explore Trees</a>
+                        </div>
+
+                        <div class="card">
+                            <div
+                                style="width: 60px; height: 60px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); font-size: 2rem;">
+                                🔄</div>
+                            <h3>Traversals & Operations</h3>
+                            <p>Visualize different tree traversal methods including DFS and BFS. Watch step-by-step
+                                execution of tree operations.</p>
+                            <a href="traversals.html" class="btn btn-primary"
+                                style="margin-top: var(--spacing-md);">View Traversals</a>
+                        </div>
+
+                        <div class="card">
+                            <div
+                                style="width: 60px; height: 60px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); font-size: 2rem;">
+                                ⚙️</div>
+                            <h3>Workflow Execution</h3>
+                            <p>Execute algorithms step-by-step with the ability to rollback and replay operations.
+                                Understand control flow concepts.</p>
+                            <a href="workflow.html" class="btn btn-primary" style="margin-top: var(--spacing-md);">Run
+                                Workflows</a>
+                        </div>
+
+                        <div class="card">
+                            <div
+                                style="width: 60px; height: 60px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); font-size: 2rem;">
+                                📘</div>
+                            <h3>DSA Concepts</h3>
+                            <p>Learn core data structure concepts and operations with clear explanations and visual
+                                examples.</p>
+                            <a href="concepts.html" class="btn btn-primary" style="margin-top: var(--spacing-md);">Learn
+                                Concepts</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Key Features -->
+                <section class="card" style="margin-top: var(--spacing-xl);">
+                    <h2>Key Features</h2>
+                    <div class="grid grid-3">
+                        <div>
+                            <h4>✅ Dependency Enforcement</h4>
+                            <p style="font-size: 0.875rem;">Binary tree structure ensures tasks execute only after their
+                                dependencies complete</p>
+                        </div>
+                        <div>
+                            <h4>⏱️ Correct Execution Order</h4>
+                            <p style="font-size: 0.875rem;">Queue maintains FIFO scheduling determined by postorder
+                                traversal</p>
+                        </div>
+                        <div>
+                            <h4>🔄 Safe Rollback</h4>
+                            <p style="font-size: 0.875rem;">Stack enables LIFO recovery when failures occur during
+                                execution</p>
+                        </div>
+                        <div>
+                            <h4>📊 Visual Feedback</h4>
+                            <p style="font-size: 0.875rem;">Real-time visualization of data structure state changes</p>
+                        </div>
+                        <div>
+                            <h4>🎓 Educational Focus</h4>
+                            <p style="font-size: 0.875rem;">Clear explanations of why each data structure is used</p>
+                        </div>
+                        <div>
+                            <h4>🚀 Interactive Learning</h4>
+                            <p style="font-size: 0.875rem;">Hands-on experience with sample workflows and custom trees
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer
+                    style="text-align: center; padding: var(--spacing-xl) 0; color: var(--color-text-secondary); font-size: 0.875rem;">
+                    <p>Data Structures Laboratory 2025</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+
+<!-- Scripts -->
+<script src="js/theme-manager.js"></script>
+
+</html>

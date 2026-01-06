@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traversals & Operations - Binary Tree Workflow System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">DS</div>
+                    <div>
+                        <div class="sidebar-title">Data Structures</div>
+                        <div class="sidebar-subtitle">Lab Platform</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tree-builder.html" class="nav-link">
+                            <span class="nav-icon">🌳</span>
+                            <span>Tree Builder</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="traversals.html" class="nav-link active">
+                            <span class="nav-icon">🔄</span>
+                            <span>Traversals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="workflow.html" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Workflow</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="concepts.html" class="nav-link">
+                            <span class="nav-icon">📘</span>
+                            <span>Concepts</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Traversals & Operations</h1>
+                <p class="page-subtitle">Visualize tree traversal methods step-by-step</p>
+            </div>
+
+            <div class="page-content">
+                <div class="grid grid-3">
+                    <!-- Left Panel - Traversal Methods -->
+                    <div style="grid-column: span 1;">
+                        <div class="panel">
+                            <div class="panel-header">Traversal Methods</div>
+
+                            <button id="inorderBtn" class="btn btn-primary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                Inorder
+                            </button>
+
+                            <button id="preorderBtn" class="btn btn-primary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                Preorder
+                            </button>
+
+                            <button id="postorderBtn" class="btn btn-primary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                Postorder
+                            </button>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="panel">
+                            <div class="panel-header">Controls</div>
+
+                            <button id="startBtn" class="btn btn-success"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                ▶️ Start
+                            </button>
+
+                            <button id="resetBtn" class="btn btn-outline" style="width: 100%;">
+                                🔄 Reset
+                            </button>
+                        </div>
+
+                        <!-- About Selected Traversal -->
+                        <div class="panel">
+                            <div class="panel-header">About <span id="selectedTraversalName">Inorder</span></div>
+                            <div id="traversalExplanation"
+                                style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                                <p><strong>In-order: Left, Root, Right</strong></p>
+                                <p>Used for getting sorted output from BST</p>
+                            </div>
+                        </div>
+
+                        <!-- Why Postorder for Execution -->
+                        <div class="panel"
+                            style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white; border: none;">
+                            <div class="panel-header" style="color: white; border-color: rgba(255,255,255,0.2);">⭐ Why
+                                Postorder?</div>
+                            <div style="font-size: 0.875rem;">
+                                <p style="margin-bottom: var(--spacing-md);"><strong>Postorder traversal is CRITICAL for
+                                        workflow execution!</strong></p>
+                                <p style="margin-bottom: var(--spacing-md);">It visits children BEFORE parent, ensuring
+                                    dependencies execute first.</p>
+                                <p style="margin: 0;">Example: If A depends on B and C, postorder gives: B, C, A ✓</p>
+                            </div>
+                        </div>
+
+                        <!--Load Sample Trees -->
+                        <div class="panel">
+                            <div class="panel-header">Sample Trees</div>
+
+                            <button id="loadSample1Btn" class="btn btn-secondary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                📦 Deploy
+                            </button>
+
+                            <button id="loadSample2Btn" class="btn btn-secondary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                ✅ Simple
+                            </button>
+
+                            <button id="loadSample4Btn" class="btn btn-secondary"
+                                style="width: 100%; margin-bottom: var(--spacing-md);">
+                                🏥 Hospital
+                            </button>
+
+                            <button id="loadSample5Btn" class="btn btn-secondary" style="width: 100%;">
+                                📝 Exam
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Middle Panel - Tree Visualization -->
+                    <div style="grid-column: span 2;">
+                        <div class="tree-canvas" id="treeCanvas" style="margin-bottom: var(--spacing-lg);">
+                            <svg id="treeSvg" width="100%" height="500"></svg>
+                        </div>
+
+                        <!-- Traversal Sequence -->
+                        <div class="panel">
+                            <div class="panel-header">Traversal Sequence</div>
+                            <div id="traversalSequence"
+                                style="display: flex; gap: var(--spacing-sm); flex-wrap: wrap; min-height: 60px; align-items: center;">
+                                <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.875rem;">Click
+                                    'Start' to begin traversal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme-manager.js"></script>
+    <script src="js/data-structures/TreeNode.js"></script>
+    <script src="js/data-structures/BinaryTree.js"></script>
+    <script src="js/samples.js"></script>
+    <script src="js/tree-persistence.js"></script>
+    <script src="js/traversals.js"></script>
+</body>
+
+</html>

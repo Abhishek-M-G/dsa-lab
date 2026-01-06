@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Concepts - Binary Tree Workflow System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">DS</div>
+                    <div>
+                        <div class="sidebar-title">Data Structures</div>
+                        <div class="sidebar-subtitle">Lab Platform</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <span class="nav-icon">🏠</span>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tree-builder.html" class="nav-link">
+                            <span class="nav-icon">🌳</span>
+                            <span>Tree Builder</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="traversals.html" class="nav-link">
+                            <span class="nav-icon">🔄</span>
+                            <span>Traversals</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="workflow.html" class="nav-link">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Workflow</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="concepts.html" class="nav-link active">
+                            <span class="nav-icon">📘</span>
+                            <span>Concepts</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">DSA Concepts</h1>
+                <p class="page-subtitle">Core data structure concepts and operations</p>
+            </div>
+
+            <div class="page-content">
+                <!-- Navigation Links -->
+                <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-xl); flex-wrap: wrap;">
+                    <a href="#tree-section" class="btn btn-outline">🌳 Tree</a>
+                    <a href="#queue-section" class="btn btn-outline">📋 Queue</a>
+                    <a href="#stack-section" class="btn btn-outline">📚 Stack</a>
+                    <a href="#linked-list-section" class="btn btn-outline">🔗 Linked List</a>
+                </div>
+
+                <!-- Binary Tree Section -->
+                <section id="tree-section" class="card">
+                    <h2 style="display: flex; align-items: center; gap: var(--spacing-md);">
+                        <span style="font-size: 2.5rem;">🌳</span>
+                        Tree
+                    </h2>
+                    <p style="font-size: 1.125rem; color: var(--color-text-secondary);">A hierarchical data structure
+                        with a root node and child nodes</p>
+
+                    <h3>Key Properties</h3>
+                    <div class="grid grid-2">
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Non-linear structure</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Unlike arrays or linked lists, trees organize
+                                data hierarchically</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Can have multiple children</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Each node can connect to multiple child nodes</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Each node has at most one parent</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Except the root, which has no parent</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Connected and acyclic</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">No cycles exist in a tree structure</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: var(--spacing-xl);">Binary Tree</h3>
+                    <p>A special type of tree where <strong>each node has at most 2 children</strong> (left and right).
+                    </p>
+
+                    <div
+                        style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: var(--spacing-xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+                        <h4 style="color: white; margin-bottom: var(--spacing-md);">🎯 Why Binary Trees for Workflow?
+                        </h4>
+                        <ul style="margin: 0; padding-left: var(--spacing-xl);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Perfect for two-dependency
+                                    scenarios:</strong> Many tasks depend on exactly 2 prerequisites</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Parent-child models
+                                    dependencies:</strong> Parent task requires both children to complete first</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Enforces execution order:</strong>
+                                Postorder traversal naturally gives correct sequence</li>
+                            <li><strong>Simple and efficient:</strong> O(n) traversal to determine execution plan</li>
+                        </ul>
+                    </div>
+
+                    <h3>Common Operations</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--spacing-md) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Operation</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Description</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Insert</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Add a new
+                                    node</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(log n)
+                                    average, O(n) worst</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Search</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Find a
+                                    node</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(log n)
+                                    average, O(n) worst</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Delete</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Remove a
+                                    node</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(log n)
+                                    average, O(n) worst</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Traverse</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Visit all
+                                    nodes</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(n)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Queue Section -->
+                <section id="queue-section" class="card">
+                    <h2 style="display: flex; align-items: center; gap: var(--spacing-md);">
+                        <span style="font-size: 2.5rem;">📋</span>
+                        Queue
+                    </h2>
+                    <p style="font-size: 1.125rem; color: var(--color-text-secondary);">A linear data structure
+                        following FIFO (First In, First Out) principle</p>
+
+                    <h3>FIFO Principle</h3>
+                    <div
+                        style="background: var(--color-bg-tertiary); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+                        <p style="font-size: 1.125rem; font-weight: 600; margin-bottom: var(--spacing-md);">First
+                            element added is the first one removed</p>
+                        <p style="margin: 0; font-size: 0.875rem;">Think of a queue at a ticket counter - the person who
+                            arrives first gets served first.</p>
+                    </div>
+
+                    <div
+                        style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: white; padding: var(--spacing-xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+                        <h4 style="color: white; margin-bottom: var(--spacing-md);">🎯 Role in Execution Scheduling</h4>
+                        <ul style="margin: 0; padding-left: var(--spacing-xl);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Maintains execution order:</strong>
+                                Tasks execute in the sequence determined by postorder traversal</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Prevents skipping:</strong> FIFO
+                                ensures no task executes out of turn</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Fair scheduling:</strong> First
+                                scheduled task executes first</li>
+                            <li><strong>Simple to implement:</strong> Basic enqueue/dequeue operations</li>
+                        </ul>
+                    </div>
+
+                    <h3>Basic Operations</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--spacing-md) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Operation</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Description</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Enqueue</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Add
+                                    element to rear</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Dequeue</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Remove
+                                    element from front</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Peek</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">View
+                                    front element</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>isEmpty</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Check if
+                                    queue is empty</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Stack Section -->
+                <section id="stack-section" class="card">
+                    <h2 style="display: flex; align-items: center; gap: var(--spacing-md);">
+                        <span style="font-size: 2.5rem;">📚</span>
+                        Stack
+                    </h2>
+                    <p style="font-size: 1.125rem; color: var(--color-text-secondary);">A linear data structure
+                        following LIFO (Last In, First Out) principle</p>
+
+                    <h3>LIFO Principle</h3>
+                    <div
+                        style="background: var(--color-bg-tertiary); padding: var(--spacing-xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+                        <p style="font-size: 1.125rem; font-weight: 600; margin-bottom: var(--spacing-md);">Last element
+                            added is the first one removed</p>
+                        <p style="margin: 0; font-size: 0.875rem;">Think of a stack of plates - you can only take from
+                            the top, which is the last plate added.</p>
+                    </div>
+
+                    <div
+                        style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white; padding: var(--spacing-xl); border-radius: var(--radius-lg); margin: var(--spacing-lg) 0;">
+                        <h4 style="color: white; margin-bottom: var(--spacing-md);">🎯 Role in Rollback & Recovery</h4>
+                        <ul style="margin: 0; padding-left: var(--spacing-xl);">
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Reverse-order undo:</strong> Most
+                                recently completed task rolls back first</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Maintains dependency safety:</strong>
+                                Undoing in reverse ensures correctness</li>
+                            <li style="margin-bottom: var(--spacing-sm);"><strong>Simple state tracking:</strong> Push
+                                completed tasks, pop to rollback</li>
+                            <li><strong>Natural fit for recovery:</strong> LIFO matches reverse execution order</li>
+                        </ul>
+                    </div>
+
+                    <h3>Basic Operations</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: var(--spacing-md) 0;">
+                        <thead>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Operation</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Description</th>
+                                <th
+                                    style="padding: var(--spacing-md); text-align: left; border: 1px solid var(--color-border);">
+                                    Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Push</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Add
+                                    element to top</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Pop</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Remove
+                                    element from top</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>Peek</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">View top
+                                    element</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">
+                                    <strong>isEmpty</strong></td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">Check if
+                                    stack is empty</td>
+                                <td style="padding: var(--spacing-md); border: 1px solid var(--color-border);">O(1)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Linked List Section -->
+                <section id="linked-list-section" class="card">
+                    <h2 style="display: flex; align-items: center; gap: var(--spacing-md);">
+                        <span style="font-size: 2.5rem;">🔗</span>
+                        Linked List
+                    </h2>
+                    <p style="font-size: 1.125rem; color: var(--color-text-secondary);">A linear data structure where
+                        elements are connected via pointers/references</p>
+
+                    <h3>Key Characteristics</h3>
+                    <div class="grid grid-2">
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Dynamic size</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Can grow or shrink during runtime</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ No contiguous memory</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Nodes can be anywhere in memory</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Pointer-based</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">Each node points to the next</p>
+                        </div>
+                        <div
+                            style="background: var(--color-bg-tertiary); padding: var(--spacing-lg); border-radius: var(--radius-md);">
+                            <h4>✓ Efficient insertion/deletion</h4>
+                            <p style="font-size: 0.875rem; margin: 0;">O(1) at known positions</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: var(--spacing-lg);"><strong>Used as foundation:</strong> Our Queue and Stack
+                        implementations use linked lists internally for dynamic sizing and O(1) operations.</p>
+                </section>
+
+                <!-- Summary -->
+                <div class="panel"
+                    style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; border: none;">
+                    <div class="panel-header" style="color: white; border-color: rgba(255,255,255,0.2);">📝 Quick
+                        Summary</div>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                        <div>
+                            <h4 style="color: white;">🌳 Binary Tree</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Models dependencies, ensures correct execution
+                                order via postorder traversal</p>
+                        </div>
+                        <div>
+                            <h4 style="color: white;">📋 Queue (FIFO)</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Schedules tasks in order, first scheduled
+                                executes first</p>
+                        </div>
+                        <div>
+                            <h4 style="color: white;">📚 Stack (LIFO)</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Enables rollback, undoes in reverse order of
+                                completion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
